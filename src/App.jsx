@@ -1,4 +1,5 @@
 import React from 'react'
+import Navbar from './Navbar'
 import ruasLogo from './assets/ruas.png'
 import vectorLogo from './assets/vector.jpeg'
 import vectorupdatedlogo from './assets/vector-updated.jpeg'
@@ -29,30 +30,24 @@ import matrix5 from './assets/events/matrix5.jpeg'
 import matrix6 from './assets/events/matrix6.jpeg'
 
 
+const events = [
+  { src: matrix1, name: 'Event name for matrix1' },
+  { src: matrix2, name: 'Event name for matrix2' },
+  { src: matrix3, name: 'Event name for matrix3' },
+  { src: matrix4, name: 'Event name for matrix4' },
+  { src: matrix5, name: 'Event name for matrix5' },
+  { src: matrix6, name: 'Event name for matrix6' },
+  { src: event1, name: 'Event name for event1' },
+  { src: event2, name: 'Event name for event2' },
+  { src: event3, name: 'Event name for event3' },
+  { src: event4, name: 'Event name for event4' },
+]
+
 function Home() {
-  return (
+  return (  
     <div className="min-h-screen bg-stone-900 text-white font-mono">
-      {/* Header Section */}
-      <header className="sticky top-0 z-50 bg-stone-900/95 backdrop-blur-sm border-b border-gray-700">
-        <div className="flex items-center justify-between px-6 py-4">
-          {/* Left: RUAS Logo */}
-          <img 
-            src={ruasLogo} 
-            alt="RUAS Logo" 
-            className="w-32 h-32 rounded-lg object-contain   "
-          />
-          
-          {/* Center: Vector Logo */}
-          <img 
-            src={vectorupdatedlogo} 
-            alt="Vector Club Logo" 
-            className="w-24 h-24 rounded-full mx-auto"
-          />
-          
-          {/* Right: Empty space for balance */}
-          <div className="w-20"></div>
-        </div>
-      </header>
+        <Navbar /> 
+     
 
       {/* Hero Section */}
       <section className="px-6 py-16 text-center max-w-6xl mx-auto">
@@ -75,6 +70,7 @@ function Home() {
       </section>
 
       {/* What We Offer Section */}
+      <section id="offer" className="px-6 py-16 bg-stone-800"></section>
       <section className="px-6 py-16 bg-stone-800">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
@@ -181,6 +177,7 @@ function Home() {
       </section>
 
       {/* Core Team Section */}
+      <section id="team" className="px-6 py-16 bg-stone-900"></section>
       <section className="px-6 py-16 bg-stone-900">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
@@ -288,6 +285,7 @@ function Home() {
       </section>
 
       {/* Faculty Section */}
+      <section id="faculty" className="px-6 py-16 bg-stone-800"></section>
       <section className="px-6 py-16 bg-stone-800">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
@@ -394,8 +392,9 @@ function Home() {
         </div>
       </section>
 
-      {/* Events Gallery Auto-Scroller */}
-      <section className="px-6 py-16 bg-stone-900 overflow-hidden">
+      
+            {/* Events Gallery Auto-Scroller */}
+      <section id="events" className="px-6 py-16 bg-stone-900 overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
@@ -405,134 +404,40 @@ function Home() {
               Moments from our amazing Data Science journey
             </p>
           </div>
-          
+
           {/* Auto-scrolling container */}
           <div className="relative overflow-hidden">
-            <div className="flex animate-scroll-infinite space-x-10">
-              {/* First set of images */}
-              <img 
-                src={matrix1} 
-                alt="matrix1" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix2} 
-                alt="matrix2" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix3} 
-                alt="matrix3" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix4} 
-                alt="matrix4" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix5} 
-                alt="matrix5" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix6} 
-                alt="matrix6" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={event1} 
-                alt="Event 1" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-              <img 
-                src={event2} 
-                alt="Event 2" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-              <img 
-                src={event3} 
-                alt="Event 3" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-              <img 
-                src={event4} 
-                alt="Event 4" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-              
-              {/* Duplicate set for seamless loop */}
-              <img 
-                src={matrix1} 
-                alt="matrix1" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix2} 
-                alt="matrix2" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix3} 
-                alt="matrix3" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix4} 
-                alt="matrix4" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix5} 
-                alt="matrix5" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={matrix6} 
-                alt="matrix6" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-
-              <img 
-                src={event1} 
-                alt="Event 1" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-              <img 
-                src={event2} 
-                alt="Event 2" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-              <img 
-                src={event3} 
-                alt="Event 3" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
-              <img 
-                src={event4} 
-                alt="Event 4" 
-                className="h-64 w-96 object-cover rounded-xl shadow-lg hover:scale-105 transition-transform duration-300 flex-shrink-0"
-              />
+            <div
+  className="flex animate-scroll-infinite hover:[animation-play-state:paused]"
+  style={{ width: 'max-content' }}
+>
+              {/* List is shown twice for a seamless loop */}
+              {[...events, ...events].map((event, i) => (
+                <div
+                  key={i}
+                  className="group relative mr-10 flex-shrink-0 overflow-hidden rounded-xl shadow-lg"
+                >
+                  <img
+                    src={event.src}
+                    alt={event.name}
+                    className="h-64 w-96 object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+                    <p className="text-white font-semibold">{event.name}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
+      
 
-       
+
+       {/* ARTICLES Section */}
+       <section id="articles" className="px-6 py-16 bg-stone-900"></section>
 
        <Blogs />
-
 
 
 
