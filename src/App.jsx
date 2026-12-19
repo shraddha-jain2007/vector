@@ -50,6 +50,53 @@ const events = [
   { src: event4, name: 'session' },
 ]
 
+function EventsGallery() {
+  const row = React.useRef(null)
+  const paused = React.useRef(false)
+  const timer = React.useRef()
+
+  React.useEffect(() => {
+    const el = row.current
+    let raf
+    const tick = () => {
+      if (!paused.current) {
+        el.scrollLeft += 1
+        if (el.scrollLeft >= el.scrollWidth / 2) el.scrollLeft -= el.scrollWidth / 2
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+
+  const hold = () => { clearTimeout(timer.current); paused.current = true }
+  const release = () => { timer.current = setTimeout(() => { paused.current = false }, 2000) }
+
+  return (
+    <div
+      ref={row}
+      onMouseEnter={hold}
+      onMouseLeave={release}
+      onTouchStart={hold}
+      onTouchEnd={release}
+      className="flex overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
+      {[...events, ...events].map((e, i) => (
+        <div key={i} className="group relative mr-10 shrink-0 overflow-hidden rounded-xl shadow-lg">
+          <img
+            src={e.src}
+            alt={e.name}
+            className="h-64 w-96 object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
+            <p className="text-white font-semibold">{e.name}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 // core team setups
 const accents = [
   { text: 'text-purple-400', border: 'border-purple-400' },
@@ -85,6 +132,60 @@ const InstagramIcon = () => (
   </svg>
 )
 
+function TeamSlider() {
+  const row = React.useRef(null)
+  const move = (dir) => row.current.scrollBy({ left: dir * 320, behavior: 'smooth' })
+
+  return (
+    <div className="relative max-w-6xl mx-auto">
+      {[['left-1', -1, '‹'], ['right-1', 1, '›']].map(([side, dir, label]) => (
+        <button
+          key={side}
+          onClick={() => move(dir)}
+          aria-label={dir < 0 ? 'Previous' : 'Next'}
+          className={`absolute ${side} top-1/2 z-10 -translate-y-1/2 hidden md:flex h-10 w-10 items-center justify-center rounded-full bg-stone-700/90 text-2xl text-white hover:bg-stone-600`}
+        >
+          {label}
+        </button>
+      ))}
+
+      <div
+        ref={row}
+        className="flex gap-6 overflow-x-auto snap-x snap-mandatory px-4 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {team.map((m, i) => {
+          const a = accents[i % accents.length]
+          return (
+            <div
+              key={m.name}
+              className="snap-center shrink-0 w-72 bg-stone-800 border border-gray-600 rounded-xl px-4 py-8 text-center hover:bg-stone-700 transition-colors"
+            >
+              {m.photo ? (
+                <img src={m.photo} alt={m.name} className={`w-24 h-24 rounded-full mx-auto mb-6 object-cover ${m.focus || ''} border-4 ${a.border}`} />
+              ) : (
+                <div className={`w-24 h-24 rounded-full mx-auto mb-6 border-4 ${a.border} bg-stone-700 flex items-center justify-center text-3xl font-semibold ${a.text}`}>
+                  {m.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}
+                </div>
+              )}
+              <h3 className={`text-xl font-semibold mb-2 whitespace-nowrap ${a.text}`}>{m.name}</h3>
+              <p className="text-gray-400 mb-4">{m.role}</p>
+              <div className="flex justify-center gap-4">
+                {[[m.linkedin, LinkedInIcon, 'text-blue-400'], [m.instagram, InstagramIcon, 'text-pink-400']].map(
+                  ([href, Icon, color]) =>
+                    href && (
+                      <a key={color} href={href} target="_blank" rel="noopener noreferrer" className={`${color} hover:opacity-70 transition-opacity`}>
+                        <Icon />
+                      </a>
+                    )
+                )}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 function Home() {
   return (  
@@ -223,45 +324,12 @@ function Home() {
 
       {/* Core Team Section */}
     
-      <section id="team" className="py-16 bg-stone-900 overflow-hidden">
+            {/* Core Team Section */}
+      <section id="team" className="py-16 bg-stone-900">
         <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center text-white">
           Meet the Core Team
         </h2>
-
-        <div
-          className="flex w-max animate-scroll-infinite hover:[animation-play-state:paused]"
-          style={{ animationDuration: '50s' }}
-        >
-          {[...team, ...team].map((m, i) => {
-            const a = accents[(i % team.length) % accents.length]
-            return (
-              <div
-                key={i}
-                className="mr-8 shrink-0 w-72 bg-stone-800 border border-gray-600 rounded-xl p-8 text-center hover:bg-stone-700 transition-colors"
-              >
-                <img
-                  src={m.photo}
-                  alt={m.name}
-                  className={`w-24 h-24 rounded-full mx-auto mb-6 object-cover border-4 ${a.border}`}
-                />
-                <h3 className={`text-xl font-semibold mb-2 whitespace-nowrap ${a.text}`}>{m.name}</h3>
-                <p className="text-gray-400 mb-4">{m.role}</p>
-                <div className="flex justify-center gap-4">
-                {m.linkedin && (
-                  <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
-                    <LinkedInIcon />
-                  </a>
-                )}
-                {m.instagram && (
-                  <a href={m.instagram} target="_blank" rel="noopener noreferrer" className="text-pink-400 hover:text-pink-300 transition-colors">
-                    <InstagramIcon />
-                  </a>
-                )}
-              </div>
-              </div>
-            )
-          })}
-        </div>
+        <TeamSlider />
       </section>
 
 
@@ -378,43 +446,15 @@ function Home() {
 
       
             {/* Events Gallery Auto-Scroller */}
-      <section id="events" className="px-6 py-16 bg-stone-900 overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-              Our Events
-            </h2>
-            <p className="text-xl text-gray-400">
-              Moments from our amazing Data Science journey
-            </p>
-          </div>
-
-          {/* Auto-scrolling container */}
-          <div className="relative overflow-hidden">
-            <div
-  className="flex animate-scroll-infinite hover:[animation-play-state:paused]"
-  style={{ width: 'max-content' }}
->
-              {/* List is shown twice for a seamless loop */}
-              {[...events, ...events].map((event, i) => (
-                <div
-                  key={i}
-                  className="group relative mr-10 flex-shrink-0 overflow-hidden rounded-xl shadow-lg"
-                >
-                  <img
-                    src={event.src}
-                    alt={event.name}
-                    className="h-64 w-96 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
-                    <p className="text-white font-semibold">{event.name}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+                
+      <section id="events" className="py-16 bg-stone-900">
+        <div className="text-center mb-12 px-6">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">Our Events</h2>
+          <p className="text-xl text-gray-400">Moments from our amazing Data Science journey</p>
         </div>
+        <EventsGallery />
       </section>
+      
       
 
 
