@@ -1,16 +1,23 @@
 import React from 'react'
 import Navbar from './Navbar'
-import ruasLogo from './assets/ruas.png'
-import vectorLogo from './assets/vector.jpeg'
-import vectorupdatedlogo from './assets/vector-updated.jpeg'
+// Faculty - cord
 import remaPhoto from './assets/rema_mam.jpeg'
 import harshiniPhoto from './assets/harshini.jpeg'
 import elvisphoto from './assets/elvis-menezes.jpeg'
 import harshaphoto from './assets/harsha.jpeg'
+// core team
 import venkatphoto from './assets/venkat.jpeg'
 import bhuvanphoto from './assets/Bhuvan.jpeg'
 import ayushiphoto from './assets/ayushi.jpeg'
 import shinijineephoto from './assets/shinijinee.jpeg'
+import varshaphoto from './assets/varsha.jpeg'
+import sharonphoto from './assets/sharon.jpeg'
+import shraddhaphoto from './assets/shraddha.jpeg'
+import zaimaphoto from './assets/zaima.jpeg'
+import sandeshphoto from './assets/sandesh.jpeg'
+// import abhijithphoto from './assets/abhijith.jpeg'
+// import srivarsanphoto from './assets/srivarsan.jpeg'
+// import milanphoto from './assets/milan.jpeg'
 
 import Blogs from './Blogs'
 import { Routes, Route } from 'react-router-dom'
@@ -31,17 +38,53 @@ import matrix6 from './assets/events/matrix6.jpeg'
 
 
 const events = [
-  { src: matrix1, name: 'Event name for matrix1' },
-  { src: matrix2, name: 'Event name for matrix2' },
-  { src: matrix3, name: 'Event name for matrix3' },
-  { src: matrix4, name: 'Event name for matrix4' },
-  { src: matrix5, name: 'Event name for matrix5' },
-  { src: matrix6, name: 'Event name for matrix6' },
-  { src: event1, name: 'Event name for event1' },
-  { src: event2, name: 'Event name for event2' },
-  { src: event3, name: 'Event name for event3' },
-  { src: event4, name: 'Event name for event4' },
+  { src: matrix1, name: 'matrix-2026' },
+  { src: matrix2, name: 'matrix-2026' },
+  { src: matrix3, name: 'matrix-2026' },
+  { src: matrix4, name: 'matrix-2026' },
+  { src: matrix5, name: 'matrix-2026' },
+  { src: matrix6, name: 'innaugration of matrix-26' },
+  { src: event1, name: 'workshop' },
+  { src: event2, name: 'event' },
+  { src: event3, name: 'workshop session' },
+  { src: event4, name: 'session' },
 ]
+
+// core team setups
+const accents = [
+  { text: 'text-purple-400', border: 'border-purple-400' },
+  { text: 'text-yellow-400', border: 'border-yellow-400' },
+  { text: 'text-blue-400', border: 'border-blue-400' },
+]
+
+const team = [
+  { name: 'Venketasubramaniaen', role: 'President', photo: venkatphoto, linkedin: 'https://www.linkedin.com/in/r-venkat-7a22963aa/' },
+  { name: 'Shinjinee Bera', role: 'Treasurer', photo: shinijineephoto, linkedin: 'https://www.linkedin.com/in/shinjinee-bera-b50ba9345/' },
+  { name: 'Bhuvan Shan', role: 'Design Head', photo: bhuvanphoto, linkedin: '' },
+  { name: 'Ayushi', role: 'Logistics Head', photo: ayushiphoto, linkedin: 'https://www.linkedin.com/in/ayushi-sinha-b2a885329/' },
+  { name: 'Varsha Chakkravarthi', role: 'Head', photo: varshaphoto },
+  { name: 'Sharon Dsouza', role: 'Event Lead', photo: sharonphoto },
+  { name: 'Shraddha Jain', role: 'Website Lead', photo: shraddhaphoto, linkedin: 'https://in.linkedin.com/in/shraddha-jain-6a923234a' , instagram: 'https://www.instagram.com/_shr_ddh_?avpt=MXFyaDBrcGd5ODFjcg=='},
+  { name: 'Zaima Fathima', role: 'Media Lead', photo: zaimaphoto, linkedin: 'https://www.linkedin.com/in/zaima-fathima-mecci-4b250a379?utm_source=share_via&utm_content=profile&utm_medium=member_ios' , instagram: 'https://www.instagram.com/zaima_mecci?hvrq=MW50MDc2dDluMGttcQ%3D%3D&utm_source=qr' },
+  { name: 'Sandesh Hebbar', role: 'Technical Lead', photo: sandeshphoto, linkedin: 'https://www.linkedin.com/in/p-sandesh-hebbar-93a522358/' },
+  { name: 'Abhijith S', role: 'Creative Lead',  instagram: 'https://www.instagram.com/4.bhi_jith?dmpr=eWV2MHc5OHA0aHk4' },
+  { name: 'Srivarsan', role: 'Coordinator'},
+  { name: 'Milan', role: 'Coordinator' }
+]
+
+const LinkedInIcon = () => (
+  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+    <path fillRule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clipRule="evenodd" />
+  </svg>
+)
+const InstagramIcon = () => (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+  </svg>
+)
+
 
 function Home() {
   return (  
@@ -176,113 +219,54 @@ function Home() {
         </div>
       </section>
 
+
+
       {/* Core Team Section */}
-      <section id="team" className="px-6 py-16 bg-stone-900"></section>
-      <section className="px-6 py-16 bg-stone-900">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
-              Meet the Core Team
-            </h2>
-          </div>
-          
-          <div className="flex flex-col md:flex-row justify-center items-center gap-8">
+    
+      <section id="team" className="py-16 bg-stone-900 overflow-hidden">
+        <h2 className="text-4xl md:text-5xl font-bold mb-16 text-center text-white">
+          Meet the Core Team
+        </h2>
 
-            {/* Member 1 */}
-            <div className="bg-stone-800 border border-gray-600 rounded-xl p-8 text-center max-w-sm hover:bg-stone-700 transition-all duration-300">
-              <img 
-                src={ venkatphoto } 
-                alt="Venkat" 
-                className="w-24 h-24 rounded-full mx-auto mb-6 object-cover border-4 border-purple-400"
-              />
-              <h3 className="text-2xl font-semibold mb-2 text-purple-400">Venketasubramaniaen</h3>
-              <p className="text-gray-400 mb-4">President</p>
-              <div className="flex justify-center space-x-4">
-                <a 
-                  href="https://www.linkedin.com/in/r-venkat-7a22963aa/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-blue-400 hover:text-purple-300 transition-colors"
-                >
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clipRule="evenodd" />
-                  </svg>
-                </a>
-              
+        <div
+          className="flex w-max animate-scroll-infinite hover:[animation-play-state:paused]"
+          style={{ animationDuration: '50s' }}
+        >
+          {[...team, ...team].map((m, i) => {
+            const a = accents[(i % team.length) % accents.length]
+            return (
+              <div
+                key={i}
+                className="mr-8 shrink-0 w-72 bg-stone-800 border border-gray-600 rounded-xl p-8 text-center hover:bg-stone-700 transition-colors"
+              >
+                <img
+                  src={m.photo}
+                  alt={m.name}
+                  className={`w-24 h-24 rounded-full mx-auto mb-6 object-cover border-4 ${a.border}`}
+                />
+                <h3 className={`text-xl font-semibold mb-2 whitespace-nowrap ${a.text}`}>{m.name}</h3>
+                <p className="text-gray-400 mb-4">{m.role}</p>
+                <div className="flex justify-center gap-4">
+                {m.linkedin && (
+                  <a href={m.linkedin} target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 transition-colors">
+                    <LinkedInIcon />
+                  </a>
+                )}
+                {m.instagram && (
+                  <a href={m.instagram} target="_blank" rel="noopener noreferrer" className="text-pink-400 hover:text-pink-300 transition-colors">
+                    <InstagramIcon />
+                  </a>
+                )}
               </div>
-            </div>
-
-            {/* Member 2 */}
-            <div className="bg-stone-800 border border-gray-600 rounded-xl p-8 text-center max-w-sm hover:bg-stone-700 transition-all duration-300">
-              <img 
-                src={shinijineephoto} 
-                alt="Shinjinee  Bera" 
-                className="w-24 h-24 rounded-full mx-auto mb-6 object-cover border-4 border-yellow-400"
-              />
-              <h3 className="text-2xl font-semibold mb-2 text-yellow-400">Shinjinee  Bera</h3>
-              <p className="text-gray-400 mb-4">Treasurer</p>
-              <div className="flex justify-center space-x-4">
-                <a 
-                  href="https://www.linkedin.com/in/shinjinee-bera-b50ba9345/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-blue-400 hover:text-yellow-300 transition-colors"
-                >
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clipRule="evenodd" />
-                  </svg>
-                </a>
-              
               </div>
-            </div>
-
-
-            {/* Member 3 */}
-            <div className="bg-stone-800 border border-gray-600 rounded-xl p-8 text-center max-w-sm hover:bg-stone-700 transition-all duration-300">
-              <img 
-                src={bhuvanphoto} 
-                alt="Bhuvan N Shan" 
-                className="w-24 h-24 rounded-full mx-auto mb-6 object-cover border-4 border-blue-400"
-              />
-              <h3 className="text-2xl font-semibold mb-2 text-blue-400">Bhuvan Shan</h3>
-              <p className="text-gray-400 mb-4">Design Head</p>
-              <div className="flex justify-center space-x-4">
-                
-              </div>
-            </div>
-
-            
-
-            {/* Member 4 */}
-            <div className="bg-stone-800 border border-gray-600 rounded-xl p-8 text-center max-w-sm hover:bg-stone-700 transition-all duration-300">
-              <img 
-                src={ayushiphoto} 
-                alt="Ayushi" 
-                className="w-24 h-24 rounded-full mx-auto mb-6 object-cover border-4 border-yellow-400"
-              />
-              <h3 className="text-2xl font-semibold mb-2 text-yellow-400">Ayushi</h3>
-              <p className="text-gray-400 mb-4">Logistics Head</p>
-              <div className="flex justify-center space-x-4">
-                <a 
-                  href="https://www.linkedin.com/in/ayushi-sinha-b2a885329/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="text-blue-400 hover:text-yellow-300 transition-colors"
-                >
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clipRule="evenodd" />
-                  </svg>
-                </a>
-                
-              </div>
-            </div>
-
-
-
-
-          </div>
+            )
+          })}
         </div>
       </section>
+
+
+
+
 
       {/* Faculty Section */}
       <section id="faculty" className="px-6 py-16 bg-stone-800"></section>
