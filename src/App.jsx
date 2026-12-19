@@ -65,7 +65,7 @@ const team = [
   { name: 'Varsha Chakkravarthi', role: 'Head', photo: varshaphoto },
   { name: 'Sharon Dsouza', role: 'Event Lead', photo: sharonphoto },
   { name: 'Shraddha Jain', role: 'Website Lead', photo: shraddhaphoto, linkedin: 'https://in.linkedin.com/in/shraddha-jain-6a923234a' , instagram: 'https://www.instagram.com/_shr_ddh_?avpt=MXFyaDBrcGd5ODFjcg=='},
-  { name: 'Zaima Fathima', role: 'Media Lead', photo: zaimaphoto, linkedin: 'https://www.linkedin.com/in/zaima-fathima-mecci-4b250a379?utm_source=share_via&utm_content=profile&utm_medium=member_ios' , instagram: 'https://www.instagram.com/zaima_mecci?hvrq=MW50MDc2dDluMGttcQ%3D%3D&utm_source=qr' },
+  { name: 'Zaima Fathima Mecci', role: 'Media Lead', photo: zaimaphoto, linkedin: 'https://www.linkedin.com/in/zaima-fathima-mecci-4b250a379?utm_source=share_via&utm_content=profile&utm_medium=member_ios' , instagram: 'https://www.instagram.com/zaima_mecci?hvrq=MW50MDc2dDluMGttcQ%3D%3D&utm_source=qr' },
   { name: 'Sandesh Hebbar', role: 'Technical Lead', photo: sandeshphoto, linkedin: 'https://www.linkedin.com/in/p-sandesh-hebbar-93a522358/' },
   { name: 'Abhijith S', role: 'Creative Lead',  instagram: 'https://www.instagram.com/4.bhi_jith?dmpr=eWV2MHc5OHA0aHk4' },
   { name: 'Srivarsan', role: 'Coordinator'},
